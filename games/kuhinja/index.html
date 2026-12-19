@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Norina kuhinja</title>
+<meta name="claude:search" content="Norina kuhinja – 3D igra slobodnog kuhanja na hrvatskom: djevojčica šeće kuhinjom, sjecka, miješa, kuha, peče, pere suđe; 130+ sastojaka, 110 začina, 135 posuda, timeri i alarmi.">
+<link rel="stylesheet" href="css/style.css?v=c418a4c0">
+</head>
+<body>
+<div id="world"></div>
+<div id="ui">
+  <header id="topbar">
+    <div class="logo">🍳 <b>Norina kuhinja</b></div>
+    <div id="timers"></div>
+    <div class="topbtns">
+      <button id="btn-book" class="tbtn" title="Kuharica">📖 <span>Kuharica</span></button>
+      <button id="btn-settings" class="tbtn" title="Postavke">⚙️</button>
+    </div>
+  </header>
+  <nav id="stationnav"></nav>
+  <section id="panel" class="hidden" aria-live="polite">
+    <div class="phead"><span id="ptitle"></span><button id="pclose" class="xbtn" title="Zatvori">✕</button></div>
+    <div id="pbody"></div>
+  </section>
+  <footer id="bottombar">
+    <div class="group"><div class="glabel">🙌 U rukama</div><div id="hands" class="slots"></div></div>
+    <div class="group"><div class="glabel">🧂 Torbica začina <span style="font-weight:600;opacity:.8">– napuni je na polici sa začinima</span></div><div id="pouch" class="slots"></div></div>
+  </footer>
+  <div id="replaybar" class="hidden"></div>
+  <div id="bubble" class="hidden"></div>
+  <div id="namehint" class="hidden"></div>
+  <div id="modal" class="hidden"><div id="modalbox"></div></div>
+</div>
+<div id="start">
+  <div class="startbox">
+    <div class="bigemoji">👧🍳</div>
+    <h1>Norina kuhinja</h1>
+    <p>Kuhaj što god želiš! Uzmi sastojke iz hladnjaka i smočnice, sjeckaj, miješaj, kuhaj i peci – a igra će ti reći kako je ispalo.</p>
+    <button id="startbtn" disabled>Učitavam…</button>
+    <div id="loadinfo"></div>
+  </div>
+</div>
+<script type="module" src="js/main-ttvkx111.js"></script>
+</body>
+</html>
