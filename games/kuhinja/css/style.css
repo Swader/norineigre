@@ -76,8 +76,11 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px; }
 .tab { padding: 6px 12px; border-radius: 999px; background: rgba(80,50,20,.08); font-weight: 800; font-size: 14px; }
 .tab.on { background: var(--accent); color: #fff; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
-.grid .slot { height: 96px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.grid .slot { height: 112px; }
+.grid .item { justify-content: flex-start; padding-top: 6px; }
+.grid .item img { width: 62px; height: 62px; flex: none; }
+.grid .item .cap { -webkit-line-clamp: 3; margin-top: 2px; font-size: 10.5px; }
 .grid .slot.out { opacity: .35; }
 .sec { margin: 8px 0 4px; font-weight: 900; font-size: 15px; color: rgba(60,40,20,.75); display: flex; align-items: center; gap: 8px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
@@ -89,7 +92,9 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .work > .slot { min-height: 128px; }
 .work > .slot:not(.filled) .lbl { bottom: auto; top: 50%; transform: translateY(-50%); font-size: 12px; }
 .wslot { min-height: 156px; flex-direction: column; justify-content: flex-start; padding: 4px; }
-.wslot > .item { height: 100px; flex: none; }
+.wslot > .item { height: auto; flex: none; padding-top: 2px; }
+.wslot > .item img { width: 84px; height: 76px; flex: none; }
+.wslot > .item .cap { margin-top: 1px; }
 .chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 2px; }
 .chip { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.85); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; }
 .chip img { width: 26px; height: 26px; pointer-events: none; }
@@ -103,9 +108,10 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .progress > b { position: absolute; top: 0; bottom: 0; width: 3px; background: #3b2a1f; }
 .state { font-size: 12px; font-weight: 900; text-align: center; margin-top: 2px; min-height: 15px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.tool { width: 64px; height: 64px; border-radius: 18px; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
-.tool .item img { width: 70%; height: 70%; }
-.tool .cap { font-size: 10px; }
+.tool { width: 70px; height: 78px; border-radius: 18px; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
+.tool .item { justify-content: flex-start; padding-top: 6px; }
+.tool .item img { width: 40px; height: 40px; flex: none; }
+.tool .cap { font-size: 10px; margin-top: 3px; }
 
 /* štednjak i pećnica */
 .burners { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -170,7 +176,8 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .bcard .be { font-size: 26px; } .bcard.locked { background: rgba(255,255,255,.5); color: rgba(60,40,20,.6); }
 .bcard .bh { font-size: 11px; font-weight: 600; margin-top: 3px; }
 .settings label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; font-weight: 800; }
-.settings select, .settings input { font: inherit; }
+.settings select, .settings input { font: inherit; accent-color: var(--accent); }
+.settings input[type=range] { width: 150px; }
 .seg { display: flex; gap: 4px; flex-wrap: wrap; } .seg button { padding: 6px 10px; border-radius: 10px; background: rgba(80,50,20,.08); font-weight: 800; } .seg button.on { background: var(--accent); color: #fff; }
 
 /* početni ekran */
@@ -200,3 +207,65 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 #replaybar .mini { font-size: 14px; padding: 7px 10px; }
 body.replaying #panel, body.replaying #bottombar, body.replaying #stationnav, body.replaying .topbtns { pointer-events: none; }
 body.replaying #panel { opacity: .97; }
+
+/* zoom gumbi */
+#zoomctl { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; transition: right .25s; }
+#zoomctl button { width: 44px; height: 44px; border-radius: 14px; background: var(--card); box-shadow: 0 3px 10px rgba(0,0,0,.25); font-size: 26px; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; }
+#zoomctl button:active { transform: scale(.92); }
+#zoomctl svg { width: 24px; height: 24px; }
+#panel:not(.hidden) ~ #zoomctl { right: calc(var(--panelW) + 22px); }
+body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
+
+/* uski ekrani (mobitel) */
+@media (max-width: 560px) {
+  .logo b { display: none; }
+  #topbar { gap: 8px; padding: 0 10px; }
+  #timers { justify-content: flex-start; }
+  #timers { gap: 4px; }
+  .tchip { font-size: 12px; padding: 4px 7px; gap: 2px; }
+  .tchip .ic { width: 16px; height: 16px; vertical-align: -3px; }
+  .tchip .tx { display: none; }
+  :root { --bottom: 146px; }
+  #bottombar { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .glabel span { display: none; }
+  #hands .slot { width: 48px; height: 48px; }
+  #pouch .slot { width: 40px; height: 48px; }
+  .slots { gap: 5px; }
+  .settings label { flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+  .burners { grid-template-columns: 1fr; }
+  .ovenwin .slot, .burner .slot { min-height: 130px; }
+}
+@media (orientation: portrait) {
+  #zoomctl { top: calc(var(--top) + 56px); transform: none; flex-direction: row; }
+  #panel:not(.hidden) ~ #zoomctl { right: 12px; }
+}
+@media (max-height: 460px) {
+  :root { --top: 48px; --bottom: 82px; }
+  #hands .slot { width: 50px; height: 50px; }
+  #pouch .slot { width: 40px; height: 50px; }
+  #stationnav { flex-wrap: wrap; gap: 4px; align-content: flex-start; max-height: calc(100vh - var(--top) - var(--bottom) - 14px); }
+  .snav { width: 40px; height: 40px; border-radius: 12px; }
+  .snav .ic { width: 28px; height: 28px; }
+  #zoomctl { flex-direction: row; top: auto; transform: none; bottom: calc(var(--bottom) + 6px); }
+  #zoomctl button { width: 38px; height: 38px; font-size: 22px; }
+}
+
+/* nacrtane ikone u tekstu i gumbima */
+.ic { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; object-fit: contain; pointer-events: none; }
+.ic.title { width: 30px; height: 30px; vertical-align: -6px; }
+.ic.big { width: 54px; height: 54px; }
+.ic.huge { width: 72px; height: 72px; vertical-align: middle; }
+.snav .ic { width: 34px; height: 34px; vertical-align: middle; }
+.tbtn .ic { width: 22px; height: 22px; vertical-align: -5px; }
+.logo .ic { width: 28px; height: 28px; vertical-align: -6px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.glabel .ic { width: 17px; height: 17px; vertical-align: -3px; }
+.be .ic { width: 38px; height: 38px; }
+.bst .ic { width: 16px; height: 16px; vertical-align: -3px; }
+.stars .ic { width: 46px; height: 46px; vertical-align: middle; }
+.tchip .ic { width: 20px; height: 20px; vertical-align: -4px; }
+.mini .ic { width: 16px; height: 16px; vertical-align: -3px; }
+.settings label > span { display: inline-flex; align-items: center; gap: 6px; }
+.settings .ic { width: 22px; height: 22px; vertical-align: -5px; }
+.trashzone .ic { width: 80px; height: 80px; }
+.faucet .ic.big { width: 58px; height: 58px; }
