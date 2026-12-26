@@ -269,3 +269,20 @@ body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
 .settings .ic { width: 22px; height: 22px; vertical-align: -5px; }
 .trashzone .ic { width: 80px; height: 80px; }
 .faucet .ic.big { width: 58px; height: 58px; }
+
+/* gumbi noža kraj daske */
+.knifebtns { display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: flex-start; }
+.knifebtn { font-size: 16px; padding: 8px 14px; white-space: nowrap; }
+.knifebtn .ic { width: 20px; height: 20px; }
+
+/* kuharica: upute korak po korak */
+.howto { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
+.howto summary { cursor: pointer; font-size: 17px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 8px; list-style: none; }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::after { content: '▸'; grid-row: 1; grid-column: 3; font-size: 20px; color: var(--accent); transition: transform .2s; }
+.howto[open] summary::after { transform: rotate(90deg); }
+.howto summary .hint { grid-column: 1 / -1; font-size: 13px; font-weight: 600; margin-top: 2px; }
+.howto summary .ic { width: 30px; height: 30px; }
+.howto ol { margin: 10px 0 6px; padding-left: 24px; font-size: 15px; line-height: 1.45; font-weight: 600; }
+.howto li { margin: 6px 0; }
+.howtip { background: #fff6e0; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 700; }
