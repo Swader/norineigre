@@ -100,6 +100,14 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .chip { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.85); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; }
 .chip img { width: 26px; height: 26px; pointer-events: none; }
 .chip.liq { border-radius: 50%; }
+/* jedna kriška uz narezani agrum */
+.oneslice { position: absolute; right: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 2.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.2); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; z-index: 2; }
+.oneslice img { width: 38px; height: 38px; pointer-events: none; }
+.oneslice b, .chip.one b { position: absolute; right: -4px; bottom: -4px; min-width: 17px; height: 17px; line-height: 17px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 900; text-align: center; pointer-events: none; }
+#hands .oneslice { right: -3px; top: -3px; width: 30px; height: 30px; }
+#hands .oneslice img { width: 25px; height: 25px; }
+#hands .oneslice b { min-width: 14px; height: 14px; line-height: 14px; font-size: 10px; }
+.chip.one { position: relative; border: 2px solid var(--accent); border-radius: 50%; }
 .wbtns { display: flex; gap: 4px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
 .mini { font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 10px; background: rgba(80,50,20,.08); }
 .mini.go { background: var(--mint); color: #fff; }
@@ -240,6 +248,8 @@ body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
   #bottombar { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
   .glabel span { display: none; }
   #hands .slot { width: 48px; height: 48px; }
+  #hands .oneslice { right: -5px; top: -5px; width: 25px; height: 25px; }
+  #hands .oneslice img { width: 20px; height: 20px; }
   #pouch .slot { width: 40px; height: 48px; }
   .slots { gap: 5px; }
   .settings label { flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
@@ -254,6 +264,8 @@ body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
 @media (max-height: 460px) {
   :root { --top: 48px; --bottom: 82px; }
   #hands .slot { width: 50px; height: 50px; }
+  #hands .oneslice { right: -5px; top: -5px; width: 25px; height: 25px; }
+  #hands .oneslice img { width: 20px; height: 20px; }
   #pouch .slot { width: 40px; height: 50px; }
   #stationnav { flex-wrap: wrap; gap: 4px; align-content: flex-start; max-height: calc(100vh - var(--top) - var(--bottom) - 14px); }
   .snav { width: 40px; height: 40px; border-radius: 12px; }
