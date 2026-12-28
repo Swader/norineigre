@@ -353,3 +353,5 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 @media (max-width: 560px) { .rprog { padding: 8px 4px; } .rprog .ic.big { width: 44px; height: 44px; } .rprog b { font-size: 14px; } .rprog small { font-size: 11.5px; } }
 .mini.feed { background: #6fb4e8; color: #fff; white-space: nowrap; }
 .slot > .mini.feed { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 3; }
+.slot:has(> .mini.feed) { padding-bottom: 32px; }   /* mjesto za gumb, da ne prekrije ime */
+.mini.feed[data-act="serve"] { background: var(--mint); }
