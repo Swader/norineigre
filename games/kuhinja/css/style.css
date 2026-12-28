@@ -42,8 +42,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 .group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .glabel { color: #fff; font-weight: 800; font-size: 13px; text-shadow: 0 1px 4px rgba(0,0,0,.6); padding-left: 4px; }
 .slots { display: flex; gap: 6px; }
-#hands .slot, #pouch .slot { width: 66px; height: 66px; }
-#pouch .slot { width: 52px; height: 66px; }
+/* --hs: mjesto u rukama; 12 mjesta za ruke i 8 za začine stane u jedan red */
+:root { --hs: clamp(30px, calc((100vw - 148px) / 18.4), 66px); }
+#hands .slot { width: var(--hs); height: var(--hs); }
+#pouch .slot { width: calc(var(--hs) * .8); height: var(--hs); }
 
 /* mjesta i predmeti */
 .slot { position: relative; border-radius: 16px; background: rgba(255,250,240,.55); border: 2px dashed rgba(120,80,40,.28); display: flex; align-items: center; justify-content: center; min-width: 0; }
@@ -115,8 +117,8 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .oneslice { position: absolute; right: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 2.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.2); display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; z-index: 2; }
 .oneslice img { width: 38px; height: 38px; pointer-events: none; }
 .oneslice b, .chip.one b { position: absolute; right: -4px; bottom: -4px; min-width: 17px; height: 17px; line-height: 17px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 900; text-align: center; pointer-events: none; }
-#hands .oneslice { right: -3px; top: -3px; width: 30px; height: 30px; }
-#hands .oneslice img { width: 25px; height: 25px; }
+#hands .oneslice { right: -4px; top: -4px; width: calc(var(--hs) * .48); height: calc(var(--hs) * .48); }
+#hands .oneslice img { width: calc(var(--hs) * .39); height: calc(var(--hs) * .39); }
 #hands .oneslice b { min-width: 14px; height: 14px; line-height: 14px; font-size: 10px; }
 .chip.one { position: relative; border: 2px solid var(--accent); border-radius: 50%; }
 .wbtns { display: flex; gap: 4px; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
@@ -255,29 +257,31 @@ body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
   .tchip { font-size: 12px; padding: 4px 7px; gap: 2px; }
   .tchip .ic { width: 16px; height: 16px; vertical-align: -3px; }
   .tchip .tx { display: none; }
-  :root { --bottom: 146px; }
+  :root { --bottom: 206px; --hs: min(46px, calc((100vw - 41px) / 6)); }
   #bottombar { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
   .glabel span { display: none; }
-  #hands .slot { width: 48px; height: 48px; }
-  #hands .oneslice { right: -5px; top: -5px; width: 25px; height: 25px; }
-  #hands .oneslice img { width: 20px; height: 20px; }
-  #pouch .slot { width: 40px; height: 48px; }
+  #hands { display: grid; grid-template-columns: repeat(6, var(--hs)); }
+  #panel:not(.walls) { height: 46vh; }   /* isto u freeRect() */
+  #pouch .slot { width: min(40px, calc((100vw - 51px) / 8)); height: 46px; }
   .slots { gap: 5px; }
   .settings label { flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .burners { grid-template-columns: 1fr; }
   .ovenwin .slot, .burner .slot { min-height: 130px; }
 }
+/* tablet uspravno: ruke pa ispod začini */
+@media (min-width: 561px) and (max-width: 940px) and (min-height: 700px) {
+  :root { --bottom: 172px; --hs: clamp(38px, calc((100vw - 90px) / 12), 56px); }
+  #bottombar { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+}
 @media (orientation: portrait) {
   #zoomctl { top: calc(var(--top) + 56px); transform: none; flex-direction: row; }
   #panel:not(.hidden) ~ #zoomctl { right: 12px; }
 }
 @media (max-height: 460px) {
-  :root { --top: 48px; --bottom: 82px; }
-  #hands .slot { width: 50px; height: 50px; }
-  #hands .oneslice { right: -5px; top: -5px; width: 25px; height: 25px; }
-  #hands .oneslice img { width: 20px; height: 20px; }
-  #pouch .slot { width: 40px; height: 50px; }
+  .glabel span { display: none; }
+  :root { --top: 48px; --bottom: 82px; --hs: clamp(28px, calc((100vw - 128px) / 18.4), 50px); }
+  .slots { gap: 5px; }
   #stationnav { flex-wrap: wrap; gap: 4px; align-content: flex-start; max-height: calc(100vh - var(--top) - var(--bottom) - 14px); }
   :root { --snav: 40px; }
   .snav { border-radius: 12px; }
