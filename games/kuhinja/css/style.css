@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 
 /* navigacija po stanicama */
 #stationnav { position: absolute; left: 10px; top: calc(var(--top) + 6px); display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; max-height: calc(100vh - var(--top) - var(--bottom) - 10px); gap: 6px; }   /* na niskom ekranu gumbi idu u dva stupca */
-:root { --snav: clamp(36px, calc((100vh - var(--top) - var(--bottom) - 16px) / 12 - 6px), 52px); }
+:root { --snav: clamp(36px, calc((100vh - var(--top) - var(--bottom) - 16px) / 13 - 6px), 52px); }
 .snav { width: var(--snav); height: var(--snav); flex: none; border-radius: 16px; background: var(--card); font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.25); position: relative; transition: transform .15s; }
 .snav:hover { transform: scale(1.08); }
 .snav.active { background: var(--accent2); }
@@ -279,7 +279,8 @@ body.noworld #zoomctl, body.replaying #zoomctl { display: none; }
   #bottombar { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
 }
 @media (orientation: portrait) {
-  #zoomctl { top: calc(var(--top) + 56px); transform: none; flex-direction: row; }
+  #zoomctl { top: calc(var(--top) + 12px + var(--snav)); transform: none; flex-direction: row; gap: 5px; }
+  #zoomctl button { width: var(--snav); height: var(--snav); }
   #panel:not(.hidden) ~ #zoomctl { right: 12px; }
 }
 @media (max-height: 460px) {
@@ -384,3 +385,58 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .napsizes.two { grid-template-columns: repeat(2, 1fr); }
 .napsize small { font-weight: 600; font-size: 12px; opacity: .75; }
 .napsize.on { box-shadow: 0 0 0 3px var(--accent); }
+
+/* igra po danima: dan, sat, novčići i jelo dana */
+#daychip { display: flex; align-items: center; gap: 10px; flex: none; padding: 6px 12px; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 15px; box-shadow: 0 3px 10px rgba(0,0,0,.25); white-space: nowrap; max-width: 46vw; }
+#daychip:active { transform: scale(.97); }
+#daychip .ic { width: 22px; height: 22px; vertical-align: -5px; margin-right: 3px; }
+#daychip .dct b { margin-right: 3px; }
+#daychip .dcd { overflow: hidden; text-overflow: ellipsis; min-width: 26px; } #daychip em { font-style: normal; }
+#daychip .dcd.done em { text-decoration: line-through; opacity: .6; }
+.coin { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; white-space: nowrap; }
+.coin .ic { width: 1.35em; height: 1.35em; vertical-align: middle; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+.mode { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 18px; background: #fff; border: 3px solid var(--line); }
+.mode.on { border-color: var(--accent); background: #fff3e6; }
+.mode b { display: block; font-size: 17px; } .mode small { font-weight: 600; font-size: 13px; line-height: 1.25; display: block; }
+.settings .mode .ic.big { width: 50px; height: 50px; flex: none; }
+.daybox { text-align: center; } .daybox h2 { margin: 0 0 4px; } .daybox h3 { margin: 2px 0; font-size: 24px; } .daybox .sec { text-align: left; }
+.dayrow { display: flex; justify-content: center; gap: 22px; font-weight: 800; font-size: 18px; margin-bottom: 6px; } .dayrow .ic { width: 24px; height: 24px; }
+.dishpic .ic.huge { width: 108px; height: 108px; }
+.daywin { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; background: #fff0b8; border: 3px solid #f2b632; border-radius: 18px; padding: 8px 16px; font-weight: 900; font-size: 19px; margin: 6px 0; }
+.needs { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; text-align: left; }
+.needs li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 5px 12px 5px 6px; }
+.needs small { display: block; font-size: 13px; font-weight: 600; opacity: .85; line-height: 1.3; } .needs i { font-weight: 600; opacity: .7; }
+.npics { display: flex; flex: none; } .npics img { width: 48px; height: 48px; object-fit: contain; } .npics img + img { margin-left: -12px; }
+.daybox .rbtns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+button.bcard { font: inherit; font-size: 13px; font-weight: 700; text-align: center; color: inherit; cursor: pointer; } button.bcard:active { transform: scale(.97); }
+
+/* Atlasova odjeća */
+.wearbox { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 8px 12px; border: 1px solid var(--line); }
+.wearbox > img { width: 118px; height: 118px; flex: none; } .wearbox b { font-size: 17px; line-height: 1.2; display: block; } .wearbox .hint { margin: 3px 0; }
+.wearbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; } .wearbtns .bigbtn { font-size: 17px; padding: 8px 14px; }
+.wardrobe, .patches { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.gar { width: 58px; height: 58px; border-radius: 14px; background: var(--card); box-shadow: 0 2px 8px rgba(80,50,20,.14); padding: 4px; } .gar img { width: 100%; height: 100%; object-fit: contain; }
+.gar.on { box-shadow: 0 0 0 3px var(--accent); }
+
+/* noć i spavanje */
+body.sleeping #ui, body.sleeping #world { pointer-events: none; }
+body.sleeping #ui > * { pointer-events: none; }
+#night { position: fixed; inset: 0; z-index: 900; background: radial-gradient(circle at 50% 40%, #24336b, #0b1030 75%); opacity: 0; transition: opacity .9s ease; display: grid; place-items: center; }
+#night.on { opacity: 1; }
+#night div { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff3cf; font-size: 40px; font-weight: 900; } #night .ic.huge { width: 130px; height: 130px; }
+#night i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff6cf; animation: twinkle 1.6s infinite alternate; }
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+@media (max-width: 560px) {
+  #daychip { gap: 6px; padding: 4px 8px; font-size: 12px; max-width: none; } #daychip .ic { width: 17px; height: 17px; vertical-align: -4px; margin-right: 1px; } #daychip em, #daychip .dct b { display: none; }
+  #topbar:has(#daychip:not(.hidden)) .logo { display: none; }   /* da stane i mjerač vremena */
+  .modes { grid-template-columns: 1fr; } .wearbox > img { width: 92px; height: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { #night i { animation: none; opacity: .8; } }
+.result .daywin { display: flex; width: fit-content; margin: 6px auto; }
+.coin { vertical-align: middle; } .coin .ic { margin: 0; }
+.tbtn { flex: none; white-space: nowrap; }
+.bigbtn:disabled { background: #cfc4b6; box-shadow: none; opacity: .75; cursor: default; }
+@media (max-width: 940px) { #daychip em { display: none; } }
+@media (max-width: 560px) { #daychip:has(~ #timers .tchip) .dcd { display: none; } #daychip { gap: 5px; padding: 4px 7px; } }
+@media (max-height: 460px) { #topbar:has(#daychip:not(.hidden)) .logo b { display: none; } }
