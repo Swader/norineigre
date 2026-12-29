@@ -374,7 +374,8 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .halves.zones.pour { height: calc(100% - 8px); max-height: 170px; }   /* veće zone, lakše je pogoditi */
 .halves.zones.pour .hz { background: rgba(214,244,231,.86); font-size: 17px; }
 .halves.zones.pour .hz.all { display: flex; font-size: 14px; }
-.halfpick.many { flex-wrap: wrap; }
+.halves.zones:has(.hz:nth-child(5):not(.all)) { gap: 2px; } .halves.zones.pour:has(.hz:nth-child(5):not(.all)) { max-height: 230px; } .halves.zones:has(.hz:nth-child(5):not(.all)) .hz { font-size: 13px; line-height: 1; border-width: 1.5px; border-radius: 7px; }   /* 5 ili 6 dijelova */
+.halfpick.many { flex-wrap: wrap; } .halfpick.many:has(button:nth-child(5)) img { width: 84px; height: 84px; }
 .halfpick.many img { width: 104px; height: 104px; }
 @media (max-width: 480px) { .halfpick.many { gap: 9px; } .halfpick.many button { padding: 8px 10px; font-size: 16px; } }
 
