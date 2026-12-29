@@ -362,6 +362,8 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .mini.feed { background: #6fb4e8; color: #fff; white-space: nowrap; }
 .slot > .mini.feed { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 3; }
 .slot:has(> .mini.feed) { padding-bottom: 32px; }   /* mjesto za gumb, da ne prekrije ime */
+.slot:has(> .mini[data-act="fold"]) { flex-wrap: wrap; align-content: center; gap: 3px; padding-top: 6px; }   /* „Umotaj” ide ispod imena, ne pokraj sličice */
+.slot:has(> .mini[data-act="fold"]) > .item { flex: 0 0 100%; height: auto; }
 .mini.feed[data-act="serve"] { background: var(--mint); }
 /* sladoled s odvojnicima: jedna zona za svaki dio */
 .halves.zones { gap: 3px; }
@@ -379,4 +381,6 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .napsizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
 .napsize { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 4px 7px; border-radius: 14px; background: var(--card); font-weight: 800; font-size: 13px; box-shadow: 0 2px 8px rgba(80,50,20,.12); }
 .napsize img { width: 54px; height: 54px; }
+.napsizes.two { grid-template-columns: repeat(2, 1fr); }
+.napsize small { font-weight: 600; font-size: 12px; opacity: .75; }
 .napsize.on { box-shadow: 0 0 0 3px var(--accent); }
