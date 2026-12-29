@@ -366,3 +366,9 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .halfpick.many { flex-wrap: wrap; }
 .halfpick.many img { width: 104px; height: 104px; }
 @media (max-width: 480px) { .halfpick.many { gap: 9px; } .halfpick.many button { padding: 8px 10px; font-size: 16px; } }
+
+/* ubrusi u ormariću */
+.napsizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
+.napsize { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 4px 7px; border-radius: 14px; background: var(--card); font-weight: 800; font-size: 13px; box-shadow: 0 2px 8px rgba(80,50,20,.12); }
+.napsize img { width: 54px; height: 54px; }
+.napsize.on { box-shadow: 0 0 0 3px var(--accent); }
