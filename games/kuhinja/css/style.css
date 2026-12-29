@@ -492,3 +492,5 @@ body.sleeping #ui > * { pointer-events: none; }
 .lcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .nameinput { width: 100%; min-width: 0; font: inherit; font-size: 17px; font-weight: 800; text-align: center; padding: 9px 8px; border-radius: 14px; border: 2px solid var(--accent2); background: #fff; color: var(--ink); user-select: text; -webkit-user-select: text; touch-action: auto; } .nameinput:focus { outline: 3px solid var(--accent); }
 .lcard.big b { max-width: 100%; overflow-wrap: anywhere; } .cookedby { font-weight: 800; font-size: 16px; opacity: .75; margin: -4px 0 4px; }
 .oboard .mini.go { background: var(--mint); color: #fff; }
+.oguest { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; text-align: left; margin: 0 0 6px; } .oguest .gface { width: 58px; height: 58px; } .oguest b { display: block; font-size: 15px; } .onote .gface { width: 68px; height: 68px; }
+#wish img { width: 42px; height: 42px; object-fit: contain; } @media (max-width: 560px) { #wish img { width: 33px; height: 33px; } }
