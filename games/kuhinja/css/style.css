@@ -420,6 +420,37 @@ button.bcard { font: inherit; font-size: 13px; font-weight: 700; text-align: cen
 .gar.on { box-shadow: 0 0 0 3px var(--accent); }
 .gar.draft { width: 74px; height: 92px; border: 2px dashed var(--line); } .gar.draft > img { height: 62px; } .gar.draft .ic { width: 17px; height: 17px; } .gar.draft span { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 800; }
 
+/* biranje lika */
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 9px; margin: 6px 0 12px; } .looks.two { grid-template-columns: 1fr 1fr; max-width: 420px; }
+.lcard { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 8px; border-radius: 18px; background: var(--card); box-shadow: 0 2px 8px rgba(80,50,20,.12); font-size: 14px; line-height: 1.15; } .lcard img:first-child { width: 78px; height: 78px; object-fit: contain; }
+.lcard.big img:first-child { width: 124px; height: 124px; } .lcard.big b { font-size: 18px; } .lcard small { font-size: 12px; font-weight: 700; } .lcard small .ic { width: 15px; height: 15px; vertical-align: -3px; }
+.lcard.on { box-shadow: 0 0 0 4px var(--accent), 0 2px 8px rgba(80,50,20,.12); } .lcard:active { transform: scale(.96); }
+.lookbtns { margin: 8px 0 4px; } .parts { margin: 4px 0 8px; } .parts button { font-size: 16px; padding: 9px 16px; }
+.ccol.rainbow { background: conic-gradient(#ef6a6a, #f6a24a, #f4d35a, #74c476, #5aa9e6, #9b7bd6, #ef6a6a); }
+.ccol.none { background: linear-gradient(45deg, #fff 44%, #e2574c 45% 55%, #fff 56%); }
+
+/* restoran: narudžba, gosti, trgovina */
+.gface { width: 92px; height: 92px; flex: none; object-fit: contain; }
+.dayrow { align-items: center; flex-wrap: wrap; } .seats { display: inline-flex; gap: 5px; } .seats i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2.5px solid var(--line); font-style: normal; font-size: 14px; line-height: 1; color: #fff; } .seats i.on { background: #ff6f86; border-color: #ff6f86; } .seats i.now { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,120,80,.25); }
+.order { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; } .wish { position: relative; background: #fff; border-radius: 20px; padding: 10px 16px; text-align: left; box-shadow: 0 3px 12px rgba(80,50,20,.14); min-width: 0; } .wish::before { content: ''; position: absolute; left: -11px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #fff; border-left: 0; border-right-width: 12px; }
+.wish span { display: flex; align-items: center; gap: 8px; } .wish .ic.big { width: 62px; height: 62px; } .wish strong { font-size: 22px; line-height: 1.15; } .wish em { font-style: normal; font-weight: 800; font-size: 13px; color: #a35a00; } .wish em .ic { width: 17px; height: 17px; vertical-align: -3px; }
+.pay { list-style: none; margin: 4px auto 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-weight: 700; font-size: 14px; } .pay li { display: flex; align-items: center; gap: 6px; background: #fff0b8; border-radius: 999px; padding: 4px 11px; }
+.won { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff7dc; border: 3px solid #f2b632; border-radius: 20px; padding: 8px 14px; margin: 4px 0 8px; text-align: left; } .won b { font-size: 18px; } .won .pay { justify-content: flex-start; margin: 5px 0; } .won .pay li { background: #fff; font-size: 13px; } .won small { font-weight: 700; }
+.level { margin: 12px auto 4px; max-width: 420px; font-size: 14px; } .level .ic { width: 20px; height: 20px; vertical-align: -4px; } .lbar { height: 12px; border-radius: 9px; background: rgba(80,50,20,.13); overflow: hidden; margin: 4px 0; } .lbar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffb02e, #ff7f73); }
+.ring { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; background: #fff; border-radius: 18px; padding: 8px 10px; margin: 8px 0; } .ring span { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 74px; } .ring .ic { width: 40px; height: 40px; } .ring small { font-weight: 800; font-size: 13px; line-height: 1.1; } .ring b { color: var(--accent); font-size: 20px; }
+.purse { font-size: 18px; font-weight: 900; margin: 8px 0 2px; }
+.goods { display: grid; gap: 9px; margin: 8px 0; } .good { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px 8px 8px; } .good > div { flex: 1; min-width: 0; } .good b { display: block; font-size: 16px; line-height: 1.2; } .good small { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; opacity: .85; }
+.good .ic.big, .good .gface { width: 60px; height: 60px; flex: none; } .good.own { background: #f3fbef; } .good .mini { flex: none; font-size: 16px; padding: 9px 14px; } .good .mini.off { opacity: .6; } .owned { font-weight: 900; color: #3c8a4a; font-size: 14px; white-space: nowrap; }
+.gdish { position: relative; width: 66px; height: 60px; flex: none; } .gdish .ic { position: absolute; width: 42px; height: 42px; left: 0; top: 0; z-index: 3; } .gdish .ic:nth-child(2) { left: 26px; top: 5px; z-index: 2; width: 36px; height: 36px; } .gdish .ic:nth-child(3) { left: 13px; top: 28px; z-index: 4; width: 32px; height: 32px; }
+#wish { position: absolute; left: 0; top: 0; z-index: 5; width: 62px; height: 62px; border-radius: 50%; background: #fff; border: 3px solid #f2b632; box-shadow: 0 4px 14px rgba(0,0,0,.28); display: grid; place-items: center; padding: 0; } #wish .ic { width: 44px; height: 44px; margin: 0; } #wish::after { content: ''; position: absolute; bottom: -11px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-top-color: #f2b632; border-bottom: 0; }
+@media (max-width: 560px) { .gface { width: 72px; height: 72px; } .wish strong { font-size: 19px; } .wish .ic.big { width: 50px; height: 50px; } #wish { width: 50px; height: 50px; } #wish .ic { width: 35px; height: 35px; } .good .mini { padding: 9px 11px; } .won { padding: 8px 10px; } }
+
+/* gumb trgovine je 14. u stupcu; na uskom mobitelu zum ide u svoj red, a gornja traka se stisne */
+@media (orientation: landscape) and (min-height: 461px) { :root:has(#nav-shop:not(.hidden)) { --snav: clamp(36px, calc((100vh - var(--top) - var(--bottom) - 16px) / 14 - 6px), 52px); } }
+@media (orientation: portrait) { #ui:has(#nav-shop:not(.hidden)) #zoomctl { top: calc(var(--top) + 18px + var(--snav) * 2); } }
+@media (max-width: 480px) { .topbtns { gap: 5px; } .tbtn { padding: 8px 9px; } #topbar:has(#daychip:not(.hidden)):has(#timers .tchip) :is(#btn-look, #btn-walls) { display: none; }
+  .ring { gap: 2px; padding: 8px 4px; flex-wrap: nowrap; } .ring span { width: 58px; } .ring .ic { width: 32px; height: 32px; } .ring small { font-size: 12px; } .ring b { font-size: 16px; } }
+
 /* noć i spavanje */
 body.sleeping #ui, body.sleeping #world { pointer-events: none; }
 body.sleeping #ui > * { pointer-events: none; }
