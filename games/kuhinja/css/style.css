@@ -27,8 +27,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 .tbtn:active { transform: scale(.95); }
 
 /* navigacija po stanicama */
-#stationnav { position: absolute; left: 10px; top: calc(var(--top) + 6px); display: flex; flex-direction: column; gap: 6px; }
-:root { --snav: clamp(36px, calc((100vh - var(--top) - var(--bottom) - 16px) / 11 - 6px), 52px); }
+#stationnav { position: absolute; left: 10px; top: calc(var(--top) + 6px); display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; max-height: calc(100vh - var(--top) - var(--bottom) - 10px); gap: 6px; }   /* na niskom ekranu gumbi idu u dva stupca */
+:root { --snav: clamp(36px, calc((100vh - var(--top) - var(--bottom) - 16px) / 12 - 6px), 52px); }
 .snav { width: var(--snav); height: var(--snav); flex: none; border-radius: 16px; background: var(--card); font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.25); position: relative; transition: transform .15s; }
 .snav:hover { transform: scale(1.08); }
 .snav.active { background: var(--accent2); }
@@ -70,8 +70,8 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
   #panel { left: 10px; right: 10px; top: auto; height: 54vh; animation-name: pinp; }
   #panel.walls { height: 40vh; }
   @keyframes pinp { from { transform: translateY(40px); opacity: 0; } }
-  #stationnav { flex-direction: row; flex-wrap: wrap; right: 10px; }
-  :root { --snav: 44px; }
+  #stationnav { flex-direction: row; right: 10px; max-height: none; }
+  :root { --snav: min(44px, calc((100vw - 63px) / 8)); }   /* 8 gumba u redu, da drugi red ne dođe do zuma */
   .snav { font-size: 22px; }
   .logo span, .tbtn span { display: none; }
 }
@@ -131,6 +131,10 @@ body.dragging [data-dst].hover { box-shadow: 0 0 0 4px var(--mint), 0 0 22px rgb
 .state { font-size: 12px; font-weight: 900; text-align: center; margin-top: 2px; min-height: 15px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
 .tool { width: 70px; height: 78px; border-radius: 18px; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
+.tools.ladle { flex-wrap: nowrap; align-items: center; }
+.tools.ladle .tool { flex: none; }
+.tools.ladle .hint { margin: 0; }
+.stirred { font-size: 11.5px; font-weight: 800; text-align: center; color: #2f7d5b; min-height: 14px; }
 .tool .item { justify-content: flex-start; padding-top: 6px; }
 .tool .item img { width: 40px; height: 40px; flex: none; }
 .tool .cap { font-size: 10px; margin-top: 3px; }
@@ -363,6 +367,10 @@ body.dragging .hz.hover { background: rgba(108,199,161,.5); transform: none; }
 .halves.zones { gap: 3px; }
 .halves.zones.row { flex-direction: row; }
 .halves.zones .hz { justify-content: center; padding: 0; min-width: 0; border-radius: 9px; font-size: 15px; }
+.halves.zones .hz.all { display: none; }
+.halves.zones.pour { height: calc(100% - 8px); max-height: 170px; }   /* veće zone, lakše je pogoditi */
+.halves.zones.pour .hz { background: rgba(214,244,231,.86); font-size: 17px; }
+.halves.zones.pour .hz.all { display: flex; font-size: 14px; }
 .halfpick.many { flex-wrap: wrap; }
 .halfpick.many img { width: 104px; height: 104px; }
 @media (max-width: 480px) { .halfpick.many { gap: 9px; } .halfpick.many button { padding: 8px 10px; font-size: 16px; } }
